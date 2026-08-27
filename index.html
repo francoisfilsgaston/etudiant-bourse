@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Inscription Universitaire</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+         HEADER
+    ========================== -->
+
+    <header class="main-header">
+
+        <div class="header-content">
+
+            <div class="header-brand">
+
+                <div class="header-icon">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+
+                <div class="header-text">
+
+                    <h1>Inscription Universitaire</h1>
+
+                    <p>
+                        Votre avenir commence ici
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="header-badge">
+
+                <i class="fa-solid fa-user-graduate"></i>
+
+                <span>Étudiant</span>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =========================
+         CONTENU
+    ========================== -->
+
+    <main>
+
+        <section class="card">
+
+
+            <!-- =========================
+                 TITRE FORMULAIRE
+            ========================== -->
+
+            <div class="card-header">
+
+                <div class="form-icon">
+
+                    <i class="fa-solid fa-file-signature"></i>
+
+                </div>
+
+                <div>
+
+                    <h2>Formulaire d'inscription</h2>
+
+                    <p class="description">
+                        Veuillez remplir correctement toutes les informations.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <form id="inscriptionForm">
+
+
+                <!-- =====================
+                     NOM COMPLET
+                ====================== -->
+
+                <div class="form-group">
+
+                    <label for="nom">
+
+                        <i class="fa-solid fa-user"></i>
+
+                        Nom complet
+
+                    </label>
+
+
+                    <div class="input-container">
+
+                        <i class="fa-solid fa-user input-icon"></i>
+
+                        <input
+                            type="text"
+                            id="nom"
+                            name="nom"
+                            placeholder="Entrez votre nom complet"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =====================
+                     EMAIL
+                ====================== -->
+
+                <div class="form-group">
+
+                    <label for="email">
+
+                        <i class="fa-solid fa-envelope"></i>
+
+                        Adresse e-mail
+
+                    </label>
+
+
+                    <div class="input-container">
+
+                        <i class="fa-solid fa-envelope input-icon"></i>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="exemple@email.com"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =====================
+                     TELEPHONE
+                ====================== -->
+
+                <div class="form-group">
+
+                    <label for="telephone">
+
+                        <i class="fa-solid fa-phone"></i>
+
+                        Numéro de téléphone
+
+                    </label>
+
+
+                    <div class="input-container">
+
+                        <i class="fa-solid fa-phone input-icon"></i>
+
+                        <input
+                            type="tel"
+                            id="telephone"
+                            name="telephone"
+                            placeholder="Exemple : 79 12 34 56"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =====================
+                     PAYS
+                ====================== -->
+
+                <div class="form-group">
+
+                    <label for="pays">
+
+                        <i class="fa-solid fa-earth-africa"></i>
+
+                        Pays
+
+                    </label>
+
+
+                    <div class="input-container">
+
+                        <i class="fa-solid fa-earth-africa input-icon"></i>
+
+                        <select
+                            id="pays"
+                            name="pays"
+                            required
+                        >
+
+                            <option value="">
+                                Chargement des pays...
+                            </option>
+
+                        </select>
+
+                        <i class="fa-solid fa-chevron-down select-arrow"></i>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =====================
+                     UNIVERSITE
+                ====================== -->
+
+                <div class="form-group">
+
+                    <label for="universite">
+
+                        <i class="fa-solid fa-building-columns"></i>
+
+                        Université
+
+                    </label>
+
+
+                    <div class="input-container">
+
+                        <i class="fa-solid fa-building-columns input-icon"></i>
+
+                        <select
+                            id="universite"
+                            name="universite"
+                            required
+                            disabled
+                        >
+
+                            <option value="">
+                                Sélectionnez d'abord un pays
+                            </option>
+
+                        </select>
+
+                        <i class="fa-solid fa-chevron-down select-arrow"></i>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =====================
+                     FILIERE
+                ====================== -->
+
+                <div class="form-group">
+
+                    <label for="filiere">
+
+                        <i class="fa-solid fa-book-open"></i>
+
+                        Filière
+
+                    </label>
+
+
+                    <div class="input-container">
+
+                        <i class="fa-solid fa-book-open input-icon"></i>
+
+                        <input
+                            type="text"
+                            id="filiere"
+                            name="filiere"
+                            placeholder="Exemple : Informatique"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =====================
+                     CONDITIONS
+                ====================== -->
+
+                <div class="validation">
+
+                    <label>
+
+                        <input
+                            type="checkbox"
+                            id="conditions"
+                            required
+                        >
+
+                        <span class="condition-text">
+
+                            J'accepte les conditions d'inscription.
+
+                        </span>
+
+                    </label>
+
+                </div>
+
+
+
+                <!-- =====================
+                     BOUTON
+                ====================== -->
+
+                <button
+                    type="submit"
+                    class="btn-submit"
+                >
+
+                    <i class="fa-solid fa-paper-plane"></i>
+
+                    <span>Envoyer l'inscription</span>
+
+                </button>
+
+
+            </form>
+
+
+
+            <!-- =========================
+                 MESSAGE
+            ========================== -->
+
+            <p id="message"></p>
+
+
+        </section>
+
+    </main>
+
+
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+
+    <footer>
+
+        <p>
+
+            <i class="fa-regular fa-copyright"></i>
+
+            2026 - Inscription Universitaire
+
+        </p>
+
+    </footer>
+
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
