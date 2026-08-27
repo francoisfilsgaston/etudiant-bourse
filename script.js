@@ -164,7 +164,7 @@ async function chargerUniversites(pays) {
         // ==================================================
 
         const url =
-            "http://universities.hipolabs.com/search?country="
+            "https://universities.hipolabs.com/search?country="
             + encodeURIComponent(pays);
 
 
@@ -369,18 +369,18 @@ inscriptionForm.addEventListener(
 
         const nom =
             document.getElementById("nom")
-            .value
-            .trim();
+                .value
+                .trim();
 
         const email =
             document.getElementById("email")
-            .value
-            .trim();
+                .value
+                .trim();
 
         const telephone =
             document.getElementById("telephone")
-            .value
-            .trim();
+                .value
+                .trim();
 
         const pays =
             paysSelect.value;
@@ -390,12 +390,12 @@ inscriptionForm.addEventListener(
 
         const filiere =
             document.getElementById("filiere")
-            .value
-            .trim();
+                .value
+                .trim();
 
         const conditions =
             document.getElementById("conditions")
-            .checked;
+                .checked;
 
 
         // ==================================================
