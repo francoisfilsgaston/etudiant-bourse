@@ -16,11 +16,11 @@ const message =
 
 
 // ======================================================
-// GOOGLE SHEETS
+// GOOGLE SHEETS / GOOGLE APPS SCRIPT
 // ======================================================
 
 const scriptURL =
-    "https://script.google.com/macros/s/AKfycbzBbf4CjQjw1whx_nLSQfpITjgTM1uWlmOHEJrzK5dM_oJUcA0_G75SC0IDYjd-_WH0dQ/exec";
+    "https://script.google.com/macros/s/AKfycbxn4gkIdIkpuCzi0RaGbD3Nt1qXfjMhZV8WH1Ken-2cugfSg7Pr8ajZqslcyR19we7uzA/exec";
 
 
 // ======================================================
@@ -67,7 +67,9 @@ async function chargerPays() {
             resultat.data;
 
 
-        // Trier les pays
+        // ==================================================
+        // TRIER LES PAYS
+        // ==================================================
 
         pays.sort(function (a, b) {
 
@@ -79,7 +81,9 @@ async function chargerPays() {
         });
 
 
-        // Réinitialiser
+        // ==================================================
+        // RÉINITIALISER
+        // ==================================================
 
         paysSelect.innerHTML = `
             <option value="">
@@ -88,7 +92,9 @@ async function chargerPays() {
         `;
 
 
-        // Ajouter les pays
+        // ==================================================
+        // AJOUTER LES PAYS
+        // ==================================================
 
         pays.forEach(function (element) {
 
@@ -153,10 +159,9 @@ async function chargerUniversites(pays) {
         `;
 
 
-        /*
-         * L'API Hipolabs utilise le nom du pays
-         * en anglais.
-         */
+        // ==================================================
+        // API DES UNIVERSITÉS
+        // ==================================================
 
         const url =
             "http://universities.hipolabs.com/search?country="
@@ -164,7 +169,7 @@ async function chargerUniversites(pays) {
 
 
         console.log(
-            "URL universités :",
+            "🔗 URL universités :",
             url
         );
 
@@ -174,7 +179,7 @@ async function chargerUniversites(pays) {
 
 
         console.log(
-            "Statut universités :",
+            "📡 Statut universités :",
             response.status
         );
 
@@ -193,7 +198,7 @@ async function chargerUniversites(pays) {
 
 
         console.log(
-            "Universités reçues :",
+            "📦 Universités reçues :",
             universites
         );
 
@@ -207,7 +212,9 @@ async function chargerUniversites(pays) {
         }
 
 
-        // Réinitialiser
+        // ==================================================
+        // RÉINITIALISER
+        // ==================================================
 
         universiteSelect.innerHTML = `
             <option value="">
@@ -216,7 +223,9 @@ async function chargerUniversites(pays) {
         `;
 
 
-        // Aucune université
+        // ==================================================
+        // AUCUNE UNIVERSITÉ
+        // ==================================================
 
         if (universites.length === 0) {
 
@@ -230,7 +239,9 @@ async function chargerUniversites(pays) {
         }
 
 
-        // Trier les universités
+        // ==================================================
+        // TRIER LES UNIVERSITÉS
+        // ==================================================
 
         universites.sort(function (a, b) {
 
@@ -242,7 +253,9 @@ async function chargerUniversites(pays) {
         });
 
 
-        // Ajouter les universités
+        // ==================================================
+        // AJOUTER LES UNIVERSITÉS
+        // ==================================================
 
         universites.forEach(function (universite) {
 
@@ -311,6 +324,10 @@ paysSelect.addEventListener(
             paysSelect.value;
 
 
+        // ==================================================
+        // SI AUCUN PAYS
+        // ==================================================
+
         if (pays === "") {
 
             universiteSelect.disabled = true;
@@ -325,7 +342,9 @@ paysSelect.addEventListener(
         }
 
 
-        // Charger les universités
+        // ==================================================
+        // CHARGER LES UNIVERSITÉS
+        // ==================================================
 
         chargerUniversites(pays);
 
@@ -343,6 +362,10 @@ inscriptionForm.addEventListener(
 
         event.preventDefault();
 
+
+        // ==================================================
+        // RÉCUPÉRER LES VALEURS
+        // ==================================================
 
         const nom =
             document.getElementById("nom")
@@ -375,7 +398,9 @@ inscriptionForm.addEventListener(
             .checked;
 
 
-        // Vérification
+        // ==================================================
+        // VÉRIFICATION DES CHAMPS
+        // ==================================================
 
         if (
             nom === "" ||
@@ -396,6 +421,10 @@ inscriptionForm.addEventListener(
         }
 
 
+        // ==================================================
+        // VÉRIFICATION DES CONDITIONS
+        // ==================================================
+
         if (!conditions) {
 
             message.textContent =
@@ -409,7 +438,7 @@ inscriptionForm.addEventListener(
 
 
         // ==================================================
-        // ENVOI VERS GOOGLE SHEETS
+        // MESSAGE D'ENVOI
         // ==================================================
 
         message.textContent =
@@ -420,6 +449,10 @@ inscriptionForm.addEventListener(
 
 
         try {
+
+            // ==================================================
+            // CRÉER LES DONNÉES
+            // ==================================================
 
             const donnees =
                 new FormData();
@@ -456,6 +489,23 @@ inscriptionForm.addEventListener(
             );
 
 
+            console.log(
+                "📤 Données envoyées à Google Sheets :",
+                {
+                    nom: nom,
+                    email: email,
+                    telephone: telephone,
+                    pays: pays,
+                    universite: universite,
+                    filiere: filiere
+                }
+            );
+
+
+            // ==================================================
+            // ENVOYER VERS GOOGLE APPS SCRIPT
+            // ==================================================
+
             const response =
                 await fetch(
                     scriptURL,
@@ -466,17 +516,62 @@ inscriptionForm.addEventListener(
                 );
 
 
-            const resultat =
-                await response.json();
+            console.log(
+                "📡 Statut Google Apps Script :",
+                response.status
+            );
+
+
+            // ==================================================
+            // RÉCUPÉRER LA RÉPONSE
+            // ==================================================
+
+            const texte =
+                await response.text();
 
 
             console.log(
-                "Réponse Google Sheets :",
+                "📥 Réponse brute Google :",
+                texte
+            );
+
+
+            let resultat;
+
+            try {
+
+                resultat =
+                    JSON.parse(texte);
+
+            }
+
+            catch (jsonError) {
+
+                console.error(
+                    "❌ Réponse Google non JSON :",
+                    texte
+                );
+
+                throw new Error(
+                    "Google Apps Script n'a pas retourné une réponse JSON valide."
+                );
+
+            }
+
+
+            console.log(
+                "📦 Réponse Google Sheets :",
                 resultat
             );
 
 
-            if (resultat.success) {
+            // ==================================================
+            // SUCCÈS
+            // ==================================================
+
+            if (
+                resultat.success === true
+            ) {
 
                 message.textContent =
                     "✅ Inscription enregistrée avec succès !";
@@ -485,7 +580,9 @@ inscriptionForm.addEventListener(
                     "#16a34a";
 
 
-                // Réinitialiser le formulaire
+                // ==================================================
+                // RÉINITIALISER LE FORMULAIRE
+                // ==================================================
 
                 inscriptionForm.reset();
 
@@ -501,10 +598,20 @@ inscriptionForm.addEventListener(
                 `;
 
 
-            } else {
+                console.log(
+                    "✅ Inscription enregistrée dans Google Sheets."
+                );
+
+            }
+
+            else {
 
                 message.textContent =
-                    "❌ " + resultat.message;
+                    "❌ " +
+                    (
+                        resultat.message ||
+                        "Erreur lors de l'enregistrement."
+                    );
 
                 message.style.color =
                     "#dc2626";
